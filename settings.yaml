@@ -855,3 +855,66 @@ azurlight_mon:
       HIGH: 60
       LOW: 15
       LOLO: 10
+pwr_8ghs:
+  module: 'devices.instruments.pwr_8ghs'
+  autostart: False         # Set True once IP is configured
+  ip: '0.0.0.0'            # TODO: sensor IP (DHCP by default; 169.254.10.10 if direct-connected)
+  port: '23'               # Telnet
+  timeout: 2
+  delay: 1
+  freq: 1000               # Compensation frequency in MHz
+  # password: '123'        # Only if password security is enabled on the sensor
+  channels:
+    - RF_PWR
+  records:
+    RF_PWR:
+      DESC: 'RF Power'
+      PREC: 2
+      EGU: 'dBm'
+      LOLO: -98            # Sensor reports -99 dBm when below range
+    RF_PWR_Freq:
+      DESC: 'Compensation Frequency'
+      PREC: 1
+      EGU: 'MHz'
+      DRVL: 1
+      DRVH: 8000
+    RF_PWR_Temp:
+      DESC: 'Sensor Temperature'
+      PREC: 1
+      EGU: 'C'
+sr844:
+  module: 'devices.instruments.sr844'
+  autostart: False           # Set True once IP/port are configured
+  ip: '0.0.0.0'              # TODO: serial-to-Ethernet adapter IP
+  port: '1001'               # TODO: adapter channel (SR844 RS-232 9600 8N1)
+  timeout: 2
+  delay: 0.5
+  ref_impedance: '10k'       # REF IN from FWD coupler via tee; forces external reference
+  input_impedance: '50'      # SIGNAL IN from REV coupler
+  slope: '12'               # optional: 'none', '6', '12', '18', '24' dB/oct
+  wide_reserve: 'low_noise' # optional: 'high', 'normal', 'low_noise'
+  close_reserve: 'low_noise' # optional: 'high', 'normal', 'low_noise'
+  # phase: 0.0              # optional: reference phase in degrees; pin it once calibrated
+  channels:
+    - LockIn
+  records:
+    LockIn_X:
+      DESC: 'Reflected X'
+      PREC: 6
+      EGU: 'V'
+    LockIn_Y:
+      DESC: 'Reflected Y'
+      PREC: 6
+      EGU: 'V'
+    LockIn_R:
+      DESC: 'Reflected R'
+      PREC: 6
+      EGU: 'V'
+    LockIn_Theta:
+      DESC: 'Reflected phase'
+      PREC: 2
+      EGU: 'deg'
+    LockIn_Freq:
+      DESC: 'Reference frequency'
+      PREC: 1
+      EGU: 'Hz'
