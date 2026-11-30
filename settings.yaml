@@ -885,8 +885,8 @@ pwr_8ghs:
 sr844:
   module: 'devices.instruments.sr844'
   autostart: False           # Set True once IP/port are configured
-  ip: '0.0.0.0'              # TODO: serial-to-Ethernet adapter IP
-  port: '1001'               # TODO: adapter channel (SR844 RS-232 9600 8N1)
+  ip: '129.57.37.111'              # TODO: serial-to-Ethernet adapter IP
+  port: '1004'               # TODO: adapter channel (SR844 RS-232 9600 8N1)
   timeout: 2
   delay: 0.5
   ref_impedance: '10k'       # REF IN from FWD coupler via tee; forces external reference
