@@ -824,7 +824,7 @@ azurlight_mon:
 pwr_8ghs:
   module: 'devices.instruments.pwr_8ghs'
   autostart: False         # Set True once IP is configured
-  ip: '0.0.0.0'            # TODO: sensor IP (DHCP by default; 169.254.10.10 if direct-connected)
+  ip: '129.57.37.120'            # TODO: sensor IP (DHCP by default; 169.254.10.10 if direct-connected)
   port: '23'               # Telnet
   timeout: 2
   delay: 1
