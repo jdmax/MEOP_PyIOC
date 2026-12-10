@@ -1,4 +1,4 @@
-[submodule "devices"]
-	path = devices
-	url = https://github.com/jdmax/epics-device-lib.git
-	branch = master
+[submodule "core"]
+	path = core
+	url = https://github.com/jdmax/softioc_toolkit.git
+	branch = core-submodule

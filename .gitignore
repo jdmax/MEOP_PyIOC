@@ -1,1 +1,8 @@
-/.claude/
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+logs/
+archive/
+last.yaml
+.claude/
