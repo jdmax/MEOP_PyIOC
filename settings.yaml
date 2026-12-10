@@ -828,7 +828,7 @@ pwr_8ghs:
   port: '23'               # Telnet
   timeout: 2
   delay: 1
-  freq: 1000               # Compensation frequency in MHz
+  freq: 4                  # Compensation frequency in MHz (RF drive ~4 MHz)
   # password: '123'        # Only if password security is enabled on the sensor
   channels:
     - RF_PWR
